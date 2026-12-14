@@ -469,6 +469,49 @@ button.bd.act{width:20vmin;height:20vmin;max-width:130px;max-height:130px;border
 .pbtn{padding:2vmin 3.5vmin;border-radius:3vmin;background:#3d3a78;color:#fff;font-size:min(3.8vmin,19px);font-weight:700}
 .pbox{width:min(86vw,560px);height:16vh;border-radius:2vmin;border:0;padding:2vmin;font-size:14px;user-select:text;-webkit-user-select:text}
 
+/* 몇 큰 수 · 키 큰 순서 */
+.bq{display:flex;align-items:baseline;gap:1.6vmin;font-size:min(5.5vmin,6vw);color:#fff;font-weight:700}
+.bq b{font-size:min(13vmin,14vw);line-height:1}
+.bq .n1{color:#fff}.bq .n2{color:#ffd34d}
+.nline{display:flex;gap:.8vmin;--c:min(8.6vmin,calc(var(--bw) / 9 - 1vmin))}
+.nl{width:var(--c);height:var(--c);border-radius:22%;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:calc(var(--c) * .6);display:flex;align-items:center;justify-content:center}
+.nl.on{background:#fff;color:#2a2350}
+.nl.hit{background:#4fcf85;color:#fff}
+.trow{display:flex;align-items:flex-end;gap:3vmin;--t:min(30vmin,calc(var(--bw) / 3.3),24vh);padding-bottom:1vmin;border-bottom:.8vmin solid #c9a06a}
+.tcol{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:calc(var(--t) * 1.05);padding:0;background:none;border-radius:8%}
+.tani{line-height:1.05;display:block}
+.tlogs{display:flex;flex-direction:column;gap:.3vmin;width:92%}
+.tlogs i{display:block;height:calc(var(--t) * .14);border-radius:99px;background:#a5673f;box-shadow:inset 0 -.5vmin 0 #7a4526}
+.tn{position:absolute;left:50%;top:100%;transform:translate(-50%,1.4vmin);width:8vmin;height:8vmin;border-radius:50%;background:#4fcf85;color:#fff;font-size:5.5vmin;line-height:8vmin;text-align:center}
+.tn:empty{display:none}
+.tcol.picked .tani{filter:drop-shadow(0 0 1.5vmin #4fcf85)}
+.trow{margin-bottom:10vmin}
+/* 보너스 게임: 블록 쌓기 */
+.bonus.blk{background:linear-gradient(#2a2f6b,#55408f)}
+.bonus.blk .btop{color:#fff}
+.bonus.blk .bsky{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5vmin;padding:1vmin}
+.bgrid{display:grid;grid-template-columns:repeat(var(--w),1fr);gap:.5vmin;--z:min(11vmin,calc((100vh - 52vmin) / var(--h)));width:calc(var(--z) * var(--w));padding:1vmin;border-radius:2vmin;background:rgba(0,0,0,.35)}
+.bgrid i{display:block;aspect-ratio:1;border-radius:18%;background:rgba(255,255,255,.07)}
+.bgrid i.on{box-shadow:inset -.6vmin -.8vmin 0 rgba(0,0,0,.2)}
+.bgrid i.fall{outline:.4vmin solid #fff}
+.bkeys{display:flex;gap:4vmin}
+.bk{width:22vmin;height:15vmin;max-width:150px;max-height:100px;border-radius:4vmin;background:#ffd34d;color:#2a2350;font-size:9vmin;box-shadow:0 1vmin 0 #b98a12;touch-action:none}
+.win .prog{flex-wrap:wrap;justify-content:center;max-width:92vw;gap:1.5vmin;font-size:min(8vmin,7.5vw)}
+
+/* 키 큰 순서: 머리는 같고 몸길이가 다른 동물 */
+.tani{display:flex;flex-direction:column;align-items:center;line-height:1}
+.thead{font-size:calc(var(--t) * .3);line-height:.95;position:relative;z-index:1;margin-bottom:calc(var(--t) * -.04)}
+.tbody{position:relative;display:block;width:calc(var(--t) * .26);border-radius:calc(var(--t) * .08) calc(var(--t) * .08) 0 0}
+.tbody::after{content:'';position:absolute;left:0;right:0;bottom:0;height:min(45%,calc(var(--t) * .16));background:linear-gradient(90deg,#3a3f6b 0 44%,transparent 44% 56%,#3a3f6b 56%)}
+.tcol.picked .tani{filter:drop-shadow(0 0 1.5vmin #4fcf85)}
+
+/* 키 큰 순서: 머리 높이를 맞추고(점선) 발판으로 차이를 낸다 */
+.trow{border-top:.5vmin dashed rgba(255,255,255,.55);padding-top:.6vmin}
+.tlogs{gap:0}
+.tlogs i{box-sizing:border-box;border-bottom:.5vmin solid #7a4526;box-shadow:none}
+.thead{margin-bottom:0}
+.bonus.blk .tbar{visibility:hidden}
+
 </style>
 </head>
 <body>
@@ -568,6 +611,8 @@ const G = (() => {
     { id: 'ttotto', name: '또또', c: '#4dc9ff', e: '#fff36b', shape: 'cloud', eyes: 2, ears: 1, mouth: 'tongue', mission: 'pattern' },
     { id: 'kungkung', name: '쿵쿵', c: '#a1785c', e: '#ffe14d', shape: 'rock', eyes: 1, horn: 1, arms: 1, mouth: 'grin', mission: 'weight' },
     { id: 'garumi', name: '가르미', c: '#ff6fa8', e: '#ffffff', shape: 'flame', eyes: 2, tails: 1, mouth: 'grin', mission: 'split' },
+    { id: 'keuni', name: '크니', c: '#5b7cff', e: '#ffe14d', shape: 'rock', eyes: 2, horn: 2, mouth: 'grin', mission: 'bigger' },
+    { id: 'ssuk', name: '쑥쑥', c: '#7ed957', e: '#ffffff', shape: 'flame', eyes: 2, ears: 1, arms: 1, mouth: 'tongue', mission: 'tall' },
     { id: 'geureureu', name: '그르르', c: '#6d28d9', e: '#ff2a2a', shape: 'blob', eyes: 2, horn: 2, arms: 1, tails: 1, wisp: 1, mouth: 'grin', mark: 'eye', boss: true }
   ];
   // 문제 유형 하나에 요괴 하나. 나머지 중 다섯은 장소의 두목(섞어 내는 시험), 그 뒤는 새 문제 유형이 생길 때 쓰려고 숨겨 둔다
@@ -785,7 +830,7 @@ const G = (() => {
         }, i < S.open ? PLACE_IC[i] : '🔒', h('i', null, i < S.open ? '★'.repeat(Math.min(3, S.clears[i] || 0)) : i === S.open ? WPN[i] + ' ' + COST[i] : ''))),
         h('div', { class: 'node castle', style: 'left:64%;top:10%' }, '🏰', h('i', null, '🔒')),   // 대장의 성: 아직 잠김
         h('span', { class: 'me', style: 'left:' + here[0] + '%;top:' + here[1] + '%', html: NINJA })),
-      h('footer', { class: 'menu' }, h('button', { class: 'mbtn', tap: practice }, '🎯'), h('small', { class: 'ver', tap: () => { const t = Date.now(); verTaps = verTaps.filter(x => t - x < 3000).concat(t); if (verTaps.length >= 3) { verTaps = []; parent(); } } }, '12.13 07:21')));
+      h('footer', { class: 'menu' }, h('button', { class: 'mbtn', tap: practice }, '🎯'), h('small', { class: 'ver', tap: () => { const t = Date.now(); verTaps = verTaps.filter(x => t - x < 3000).concat(t); if (verTaps.length >= 3) { verTaps = []; parent(); } } }, '12.14 20:33')));
   }
 
   /* ---------- 기지: 빛이 쌓이면 살아난다. 무기 가게(무기 = 다음 장소 열쇠) + 훈련장 ---------- */
@@ -862,16 +907,26 @@ const G = (() => {
   const foeX = k => FIRST + k * GAP;
   /* ---------- 보너스 게임: 풍선 터뜨리기 (공부 없이 쉬어 가기. 틀리는 것도 지는 것도 없다) ---------- */
   function bonus(after) {
+    S.bonN = (S.bonN || 0) + 1;
+    const mode = ['bal', 'mole', 'block'][(S.bonN - 1) % 3], mole = mode === 'mole';   // 풍선 → 두더지 → 블록 쌓기 차례로 나온다
     const my = roundId, SEC = 20, BC = ['#ff6b6b', '#ffd34d', '#5b9bff', '#6fdc8c', '#c77dff', '#ff9a2a', '#ff8ac4'];
     let n = 0, live = true;
-    S.bonN = (S.bonN || 0) + 1;
-    const mole = S.bonN % 2 === 0;   // 풍선 터뜨리기와 요괴 두더지가 번갈아 나온다
     const cnt = h('b', null, '0'), sky = h('div', { class: 'bsky' }), bar = h('i');
     const wrap = h('div', { class: 'bonus' },
       h('div', { class: 'btop' }, h('span', { class: 'ic', html: SHURI }), cnt), h('div', { class: 'tbar' }, bar), sky);
     app.append(wrap);
-    const big = h('div', { class: 'bhello' }, (mole ? '🔨' : '🎈') + ' 보너스!');
+    const big = h('div', { class: 'bhello' }, ({ bal: '🎈', mole: '🔨', block: '🧱' })[mode] + ' 보너스!');
     wrap.append(big); sfx('win');
+    const finish = () => {
+      if (!live) return;
+      live = false;
+      if (my !== roundId || !wrap.isConnected) return;
+      save(); sfx('win');
+      if (mode === 'bal') sky.replaceChildren();
+      wrap.append(h('div', { class: 'bend' }, h('div', { class: 'bigic' }, '🎉'),
+        h('div', { class: 'bsum' }, h('span', { class: 'ic', html: SHURI }), '+' + n),
+        h('button', { class: 'go', tap: () => { wrap.remove(); after(); } }, '▶')));
+    };
     const spawn = () => {
       if (!live || my !== roundId || !wrap.isConnected) return;
       const gold = rand(8) === 0, size = 15 + rand(8);
@@ -906,6 +961,40 @@ const G = (() => {
         holes.push(o); sky.append(hole);
       }
     }
+    // 블록 쌓기: 떨어지는 블록을 ◀ ▶ 로 옮겨 한 줄을 꽉 채우면 사라진다. 시간 제한은 없고 꼭대기까지 쌓이면 끝난다
+    const blocks = () => {
+      const W = 6, H = 8, board = Array(W * H).fill(0);
+      const SH = [[[0, 0]], [[0, 0], [0, 1]], [[0, 0], [1, 0]], [[0, 0], [0, 1], [0, 2]], [[0, 0], [0, 1], [1, 0]], [[0, 0], [0, 1], [1, 1]], [[0, 0], [0, 1], [1, 0], [1, 1]]];
+      const cells = Array.from({ length: W * H }, () => h('i'));
+      let cur = null;
+      const fits = (sh, r, c) => sh.every(([a, b]) => c + b >= 0 && c + b < W && r + a < H && (r + a < 0 || !board[(r + a) * W + c + b]));
+      const draw = () => {
+        cells.forEach((el, i) => { el.style.background = board[i] ? BC[board[i] - 1] : ''; el.className = board[i] ? 'on' : ''; });
+        if (cur) cur.sh.forEach(([a, b]) => { const el = cells[(cur.r + a) * W + cur.c + b]; if (el) { el.style.background = BC[cur.col - 1]; el.className = 'on fall'; } });
+      };
+      const fresh = () => {
+        const sh = SH[rand(SH.length)];
+        cur = { sh, r: 0, c: 2, col: 1 + rand(BC.length) };
+        if (!fits(sh, 0, 2)) { cur = null; setTimeout(finish, 500); }   // 꼭대기까지 찼다: 끝
+      };
+      const land = () => {
+        cur.sh.forEach(([a, b]) => { board[(cur.r + a) * W + cur.c + b] = cur.col; });
+        n++; S.coins++;
+        for (let r = H - 1; r >= 0; r--) if (board.slice(r * W, r * W + W).every(Boolean)) {
+          board.splice(r * W, W); board.unshift(...Array(W).fill(0)); r++;
+          n += 5; S.coins += 5; sfx('ok');
+        }
+        cnt.textContent = n; tone(500, 0, 0.06, 'triangle', 0.08); fresh(); draw();
+      };
+      const move = d => { if (live && cur && fits(cur.sh, cur.r, cur.c + d)) { cur.c += d; draw(); } };
+      const down = () => { if (!cur) return; if (fits(cur.sh, cur.r + 1, cur.c)) { cur.r++; draw(); } else land(); };
+      const drop = () => { if (!live || !cur) return; while (fits(cur.sh, cur.r + 1, cur.c)) cur.r++; land(); };
+      wrap.classList.add('blk');
+      sky.append(h('div', { class: 'bgrid', style: '--w:' + W + ';--h:' + H }, cells),
+        h('div', { class: 'bkeys' }, h('button', { class: 'bk', tap: () => move(-1) }, '◀'), h('button', { class: 'bk', tap: drop }, '⬇'), h('button', { class: 'bk', tap: () => move(1) }, '▶')));
+      fresh(); draw();
+      const iv = setInterval(() => { if (!live || my !== roundId || !wrap.isConnected) return clearInterval(iv); down(); }, 650);
+    };
     const pop = () => {
       if (!live || my !== roundId || !wrap.isConnected) return;
       const free = holes.filter(o => !o.up && !o.mo.classList.contains('up'));
@@ -919,17 +1008,10 @@ const G = (() => {
       setTimeout(pop, 500 + rand(350));
     };
     setTimeout(() => {
-      big.remove(); (mole ? pop : spawn)();
+      big.remove(); (mode === 'block' ? blocks : mole ? pop : spawn)();
+      if (mode === 'block') return;   // 블록 쌓기는 시간이 없다. 꼭대기까지 쌓이면 끝난다
       bar.style.transition = 'transform ' + SEC + 's linear'; requestAnimationFrame(() => { bar.style.transform = 'scaleX(0)'; });
-      setTimeout(() => {
-        live = false;
-        if (my !== roundId || !wrap.isConnected) return;
-        save(); sfx('win');
-        if (!mole) sky.replaceChildren();
-        wrap.append(h('div', { class: 'bend' }, h('div', { class: 'bigic' }, '🎉'),
-          h('div', { class: 'bsum' }, h('span', { class: 'ic', html: SHURI }), '+' + n),
-          h('button', { class: 'go', tap: () => { wrap.remove(); after(); } }, '▶')));
-      }, SEC * 1000);
+      setTimeout(finish, SEC * 1000);
     }, 1300);
   }
 
@@ -1881,6 +1963,71 @@ G.register({
       host.append(G.h('div', { class: 'pwrap' },
         G.h('div', { class: 'bond' }, cell(0), G.h('div', { class: 'legs' }, G.h('i'), G.h('i')), G.h('div', { class: 'brow' }, cell(1), cell(2))),
         G.h('div', { class: 'hopts' }, G.shuffle([ans].concat(wrongs)).map(v => pickBtn(G.h('button', { class: 'pic em num', html: '<b>' + v + '</b>' }), v === ans, st, done)))));
+      return {};
+    }
+  });
+})();
+
+/* 크니 (몇 큰 수) · 쑥쑥 (키 큰 순서) : 두 번째 장소의 문제 */
+(() => {
+  /* 크니: □보다 1·2·3 큰 수. 수 줄에서 그만큼 앞으로 간 수를 고른다 (한 자리 수만) */
+  G.register({
+    id: 'bigger', weak: true, levels: 3, from: 1, time: 45, nohint: true, guide: '수 줄에서 그만큼 앞으로 가요',
+    play(host, level, done) {
+      const k = level, a = 1 + G.rand(9 - k), ans = a + k;   // 1단계 1 큰 수, 2단계 2 큰 수, 3단계 3 큰 수
+      let wrong = 0, over = false;
+      const line = G.h('div', { class: 'nline' }, Array.from({ length: 9 }, (_, i) => G.h('span', { class: 'nl' + (i + 1 === a ? ' on' : '') }, String(i + 1))));
+      const wrongs = G.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9].filter(v => v !== ans && v !== a && Math.abs(v - ans) <= 3)).slice(0, 2);
+      const row = G.h('div', { class: 'hopts' }, G.shuffle([ans].concat(wrongs)).map(v => {
+        const el = G.h('button', { class: 'pic em num', html: '<b>' + v + '</b>' });
+        if (v === ans) el.dataset.ok = 1;
+        G.tap(el, () => {
+          if (over) return;
+          if (v === ans) { over = true; el.classList.add('right'); line.children[ans - 1].classList.add('hit'); G.sfx('pop'); setTimeout(() => done({ wrong, hints: 0 }), 900); }
+          else { wrong++; G.sfx('no'); G.replay(el, 'wob'); G.miss(); }
+        });
+        return el;
+      }));
+      host.append(G.h('div', { class: 'pwrap' },
+        G.h('div', { class: 'bq' }, G.h('b', { class: 'n1' }, String(a)), '보다', G.h('b', { class: 'n2' }, String(k)), '큰 수'),
+        line, row));
+      return {};
+    }
+  });
+
+  /* 쑥쑥: 발판(통나무)은 빼고, 키가 큰 차례대로 누른다 */
+  G.register({
+    id: 'tall', weak: true, levels: 3, from: 1, time: 60, nohint: true, guide: '발판이 적을수록 키가 커요. 큰 차례로 눌러요',
+    play(host, level, done) {
+      const who = G.shuffle(['🐻', '🐷', '🦊', '🐸', '🐘', '🐱', '🐵', '🐰', '🐶', '🐼']).slice(0, 3);
+      // 사진처럼 머리 높이는 모두 같다. 발판(통나무)이 많을수록 키가 작다 (통나무 하나 = 키 14)
+      // 1단계는 발판 차이가 크게(0·2·4개), 2단계는 0~3개, 3단계는 0~4개에서 한 개 차이도 나온다
+      const logs = level === 1 ? G.shuffle([0, 2, 4]) : G.shuffle(level === 2 ? [0, 1, 2, 3] : [0, 1, 2, 3, 4]).slice(0, 3);
+      const hs = logs.map(k => 100 - k * 14);
+      const rank = hs.map(v => hs.filter(x => x > v).length);   // 0 = 가장 크다
+      const SHIRT = G.shuffle(['#ff7a7a', '#5b9bff', '#ffd34d', '#6fdc8c', '#c77dff', '#ff9a2a']);
+      let wrong = 0, over = false, step = 0;
+      const els = who.map((e, i) => {
+        const num = G.h('b', { class: 'tn' }, '');
+        const el = G.h('button', { class: 'tcol' },
+          // 머리 크기는 모두 같고 몸길이만 다르다 (키 = 머리 + 몸 + 다리)
+          G.h('span', { class: 'tani' }, G.h('span', { class: 'thead' }, e),
+            G.h('span', { class: 'tbody', style: 'height:calc(var(--t) * ' + ((hs[i] - 28) / 100).toFixed(2) + ');background:' + SHIRT[i] })),
+          G.h('span', { class: 'tlogs' }, Array.from({ length: logs[i] }, () => G.h('i'))), num);
+        G.tap(el, () => {
+          if (over || el.used) return;
+          if (rank[i] !== step) { wrong++; G.sfx('no'); G.replay(el, 'wob'); G.miss(); return; }
+          el.used = 1; num.textContent = String(++step); el.classList.add('picked'); G.sfx('pop'); mark();
+          if (step >= 2) {      // 둘을 고르면 마지막은 저절로 3번
+            over = true; const last = els[rank.indexOf(2)]; last.classList.add('picked'); last.querySelector('.tn').textContent = '3';
+            setTimeout(() => done({ wrong, hints: 0 }), 1000);
+          }
+        });
+        return el;
+      });
+      const mark = () => els.forEach((el, i) => { if (rank[i] === step && !over) el.dataset.ok = 1; else delete el.dataset.ok; });
+      mark();
+      host.append(G.h('div', { class: 'pwrap' }, G.h('div', { class: 'trow' }, els)));
       return {};
     }
   });
